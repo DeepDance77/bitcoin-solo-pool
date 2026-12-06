@@ -1,0 +1,61 @@
+name: Probe
+# Einmalige Messung der Bitcoin-Core-Node 32.1 im GitHub-Lauf: Pruefsummen, Adress-Praefixe, Blockvorlage, Coinbase, Bibliotheken.
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Node holen, Pruefsummen berechnen und mit SHA256SUMS vergleichen
+        run: |
+          mkdir -p /tmp/n && cd /tmp/n
+          U=https://bitcoincore.org/bin/bitcoin-core-32.1
+          curl -fsSL -o x.tgz $U/bitcoin-32.1-x86_64-linux-gnu.tar.gz; curl -fsSL -o a.tgz $U/bitcoin-32.1-aarch64-linux-gnu.tar.gz
+          curl -fsSL -o SHA256SUMS $U/SHA256SUMS; curl -fsSL -o SHA256SUMS.asc $U/SHA256SUMS.asc || true
+          echo "== berechnet"; sha256sum x.tgz a.tgz
+          echo "== laut SHA256SUMS"; grep -E "x86_64-linux-gnu.tar.gz|aarch64-linux-gnu.tar.gz" SHA256SUMS
+          mkdir x a; tar -xzf x.tgz -C x; tar -xzf a.tgz -C a
+          find x a -maxdepth 3 -type f | head -30
+          echo "B=$(find $PWD/x -name bitcoind -type f)" >> "$GITHUB_ENV"; echo "C=$(find $PWD/x -name bitcoin-cli -type f)" >> "$GITHUB_ENV"
+          echo "AB=$(find $PWD/a -name bitcoind -type f)" >> "$GITHUB_ENV"
+      - name: Bibliotheken, glibc, Ausrichtung
+        run: |
+          "$B" --version | head -3
+          for f in "$B" "$AB"; do echo "== $f"; objdump -T "$f" | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -1; objdump -T "$f" | grep -o 'GLIBCXX_[0-9.]*' | sort -Vu | tail -1; done
+          readelf -d "$B" | grep NEEDED; readelf -d "$AB" | grep NEEDED; readelf -lW "$AB" | grep LOAD | head -3; strings "$AB" | grep -ci jemalloc || true
+      - name: Start in debian:bookworm-slim (wie im Image)
+        run: |
+          docker run --rm -v "$(dirname $B):/b:ro" debian:bookworm-slim sh -c 'apt-get update -qq >/dev/null && apt-get install -y -qq libatomic1 >/dev/null; ldd /b/bitcoind | grep -i "not found" || echo "alle Bibliotheken gefunden"; /b/bitcoind --version | head -2'
+      - name: Regtest (zwei Nodes), Adressen, Vorlage, Coinbase
+        run: |
+          cd /tmp/n; mkdir d1 d2
+          "$B" -regtest -daemon -datadir=$PWD/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 -port=19002 -listen=1 -fallbackfee=0.0001
+          "$B" -regtest -daemon -datadir=$PWD/d2 -rpcuser=u -rpcpassword=p -rpcport=19003 -port=19004 -listen=1 -connect=127.0.0.1:19002 -fallbackfee=0.0001
+          sleep 10
+          cli() { "$C" -regtest -datadir=$PWD/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 "$@"; }
+          cli getnetworkinfo | head -12; cli getblockchaininfo | head -20
+          cli createwallet w | head -2
+          for t in "" legacy p2sh-segwit bech32 bech32m; do echo "-- addresstype '$t'"; cli getnewaddress "" $t 2>&1 | head -2; done
+          A=$(cli getnewaddress "" bech32); cli validateaddress "$A"
+          L=$(cli getnewaddress "" legacy); cli validateaddress "$L"
+          cli generatetoaddress 3 "$A" | head -2; cli getblockcount
+          echo "--- GBT ohne rules"; cli getblocktemplate '{"rules":[]}' 2>&1 | head -3
+          echo "--- GBT segwit"; cli getblocktemplate '{"rules":["segwit"]}' 2>&1 | head -60
+          echo "--- Coinbase"; cli getblock "$(cli getbestblockhash)" 2 | head -70
+          cli getmininginfo; cli stop
+      - name: Hauptnetz und Testnet offline (Praefixe)
+        run: |
+          cd /tmp/n; mkdir m t
+          "$B" -daemon -datadir=$PWD/m -rpcuser=u -rpcpassword=p -rpcport=19021 -port=19022 -connect=0 -listen=0 -dnsseed=0; sleep 8
+          m() { "$C" -datadir=$PWD/m -rpcuser=u -rpcpassword=p -rpcport=19021 "$@"; }
+          m getblockchaininfo | head -6; m createwallet w >/dev/null
+          for t in legacy p2sh-segwit bech32 bech32m; do echo "main $t: $(m getnewaddress '' $t 2>&1 | head -1)"; done; m stop; sleep 4
+          "$B" -testnet4 -daemon -datadir=$PWD/t -rpcuser=u -rpcpassword=p -rpcport=19031 -port=19032 -connect=0 -listen=0 -dnsseed=0; sleep 8
+          t() { "$C" -testnet4 -datadir=$PWD/t -rpcuser=u -rpcpassword=p -rpcport=19031 "$@"; }
+          t createwallet w >/dev/null
+          for x in legacy bech32; do echo "testnet4 $x: $(t getnewaddress '' $x 2>&1 | head -1)"; done; t getblockchaininfo | grep chain; t stop
