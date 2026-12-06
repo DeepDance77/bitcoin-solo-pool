@@ -22,9 +22,9 @@
  "miner_config": {
   "host": "192.168.178.50",
   "password": "x",
-  "port": 9880,
-  "text": "URL:      stratum+tcp://192.168.178.50:9880\nHost:     192.168.178.50\nPort:     9880\nBenutzer: mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth.worker1\nPasswort: x",
-  "url": "stratum+tcp://192.168.178.50:9880",
+  "port": 9881,
+  "text": "URL:      stratum+tcp://192.168.178.50:9881\nHost:     192.168.178.50\nPort:     9881\nBenutzer: mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth.worker1\nPasswort: x",
+  "url": "stratum+tcp://192.168.178.50:9881",
   "user": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth.worker1"
  },
  "password": "x",
@@ -33,8 +33,8 @@
  "public_ip_note": "Automatische Ermittlung ist aus (sie braucht einen Abruf bei einem externen Dienst).",
  "recommended_host": "192.168.178.50",
  "router_hint": "Portfreigabe im Router ist NUR noetig, wenn Miner von AUSSERHALB deines Heimnetzes verbinden sollen (z. B. aus dem Internet). Miner im selben Netzwerk brauchen keine Freigabe. Gib nur den Stratum-Port frei, niemals den Bitcoin-RPC-Port, und aktiviere fuer den Zugriff von aussen unbedingt das Admin-Passwort. Hat dein Router eine WAN-Adresse aus 100.64.x.x bis 100.127.x.x (Carrier-Grade-NAT), ist von aussen keine Portfreigabe moeglich.",
- "stratum_port": 9880,
- "stratum_url": "stratum+tcp://192.168.178.50:9880",
+ "stratum_port": 9881,
+ "stratum_url": "stratum+tcp://192.168.178.50:9881",
  "username": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth.worker1",
  "username_template": "mfWyW5fc9NUj75YAnFgoRLrjxgLDn2MMth.<workername>"
 }

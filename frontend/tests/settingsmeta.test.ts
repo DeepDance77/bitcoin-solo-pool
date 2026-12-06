@@ -24,7 +24,7 @@ test("Zahleneingabe: deutsche Schreibweise", () => {
 });
 test("Entwurf aus den echten Einstellungen ist gueltig und ergibt keinen Patch", () => {
   const d = toDraft(settings, schema);
-  assert.equal(d["stratum_port"], "9880");
+  assert.equal(d["stratum_port"], "9881");
   assert.equal(d["start_difficulty"], "256");
   assert.equal(d["diff_mode"], "auto");
   assert.equal(d["store_accepted_shares"], true);
