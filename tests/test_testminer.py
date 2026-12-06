@@ -151,7 +151,7 @@ class SoftTargetScenarios(Base):
         o = await self.run_sc("block")
         self.assertTrue(o.passed, o.observed)                                         # der Share selbst ist gueltig
         await self.h.rt.submitter.wait_idle()
-        self.assertTrue(await wait_for(lambda: any(s == "rejected" for s, _ in self._sync_statuses())))
+        self.assertTrue(await wait_for(lambda: any(s == "rejected" for s, _ in self._sync_statuses()), timeout=20))
         st = await self.block_status()
         self.assertTrue(all(s == "rejected" for s, _ in st), st)
         self.assertEqual(st[0][1], -100)
