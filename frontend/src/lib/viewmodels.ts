@@ -1,5 +1,5 @@
 // Darstellungslogik: macht aus API-Daten anzeigefertige Strukturen. Reine Funktionen (ohne React), daher vollstaendig testbar.
-import { DASH, formatAgo, formatBytes, formatDifficulty, formatDuration, formatHashrate, formatNumber, formatPercent, formatBch2, formatTime, relErrorLabel, shortHash } from "./format.ts";
+import { DASH, formatAgo, formatBytes, formatDifficulty, formatDuration, formatHashrate, formatNumber, formatPercent, formatBtc, formatTime, relErrorLabel, shortHash } from "./format.ts";
 import { ATTEMPT_OUTCOME, BLOCK_STATUS, DISCONNECT_REASON, MINER_STATUS, NODE_STATE, PAYOUT_STATUS, REJECT_REASON, labelOf, type Label } from "./labels.ts";
 import type { Block, Miner, NodeInfo, RoundBest, PayoutInfo, PoolInfo, Tone, WindowEntry, WindowKey } from "./types.ts";
 import { getLang, tr } from "./i18n.ts";
@@ -35,8 +35,8 @@ export function nodeView(n: NodeInfo | null): NodeView {
       hint: tr("Difficulty des zuletzt gefundenen Blocks, nicht das Ziel des nächsten Blocks") },
     { key: "target", label: tr("Netzwerk-Target (nächster Block)"), value: shortHash(n.next_target, 12, 8), title: n.next_target ?? undefined,
       hint: n.next_bits ? tr("bits {bits} · aus der aktuellen Blockvorlage", { bits: n.next_bits }) : tr("wartet auf eine Blockvorlage der Node") },
-    { key: "reward", label: tr("Blockbelohnung gesamt (nächster Block)"), value: formatBch2(n.next_reward_units), hint: tr("Subvention plus Transaktionsgebühren") },
-    { key: "share", label: tr("Dein Anteil bei einem Blockfund"), value: formatBch2(n.next_miner_units),
+    { key: "reward", label: tr("Blockbelohnung gesamt (nächster Block)"), value: formatBtc(n.next_reward_units), hint: tr("Subvention plus Transaktionsgebühren") },
+    { key: "share", label: tr("Dein Anteil bei einem Blockfund"), value: formatBtc(n.next_miner_units),
       hint: n.next_miner_units != null ? tr("Die gesamte Belohnung geht an deine Auszahladresse, es gibt keine Pflichtausgaben") : tr("wartet auf eine Blockvorlage der Node") },
     { key: "nethash", label: tr("Netzwerk-Hashrate"), value: formatHashrate(n.network_hashps), hint: tr("Schätzung der Node, Zuverlässigkeit nicht geprüft") },
     { key: "peers", label: tr("Verbundene Nodes"), value: formatNumber(n.peers), hint: n.peers_in != null ? tr("{n} eingehend · {m} ausgehend", { n: n.peers_in, m: n.peers_out ?? 0 }) : undefined },
@@ -151,7 +151,7 @@ export function maturityText(b: Pick<Block, "payout_status" | "blocks_to_maturit
 export function blockRows(blocks: Block[]): BlockRow[] {
   return blocks.map((b) => ({
     hash: b.hash, hashShort: shortHash(b.hash, 10, 8), height: formatNumber(b.height), status: labelOf(BLOCK_STATUS, b.status), found: formatTime(b.found_at),
-    worker: b.worker ?? DASH, reward: formatBch2(b.reward_units), confirmations: b.confirmations != null && b.confirmations >= 0 ? formatNumber(b.confirmations) : DASH,
+    worker: b.worker ?? DASH, reward: formatBtc(b.reward_units), confirmations: b.confirmations != null && b.confirmations >= 0 ? formatNumber(b.confirmations) : DASH,
     payout: labelOf(PAYOUT_STATUS, b.payout_status), maturity: maturityText(b), reason: b.reject_reason ?? "", address: b.payout_address ?? DASH,
     timeline: (b.history ?? []).map(([t, s, note]) => ({ time: formatTime(t), status: labelOf(BLOCK_STATUS, s).text, note })),
   }));
