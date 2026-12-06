@@ -1,6 +1,6 @@
 """getblocktemplate lesen, pruefen und typisieren (Phase 4).
 
-Verhalten laut Bitcoin Core 27.0.4 (GEMESSEN am echten Regtest-Knoten, siehe docs/01-messung.md):
+Verhalten laut Bitcoin Core 32.1 (GEMESSEN am echten Regtest-Knoten, siehe docs/01-messung.md):
 - Es gibt nur einen Algorithmus (SHA256d); getblocktemplate hat keinen Algorithmus-Parameter.
 - Aufruf mit {"rules": ["segwit"]}; ohne Regel antwortet der Core mit Fehler -8 (gemessen).
 - `coinbasevalue` = Subsidy + Gebuehren (vout[0] der Vorlage). Der Pool zahlt genau diesen Wert aus.

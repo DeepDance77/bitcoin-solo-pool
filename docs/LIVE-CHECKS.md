@@ -11,8 +11,8 @@ Aufruf auf dem Pi: `curl -s https://raw.githubusercontent.com/<OWNER>/bitcoin-so
 
 | Offen | Status |
 |---|---|
-| Vorlagenform, Coinbase (Auszahlung + Witness-Commitment), Blockannahme | **im Regtest gegen die echte Node v27.0.4 geprüft** (3 Blöcke, GitHub-Lauf); Mainnet ungeprüft |
-| Adress-Präfixe | `bitcoincashii:` (Hauptnetz), `bchiitest:`, `bchreg:` an der Node gemessen |
+| Vorlagenform, Coinbase (Auszahlung + Witness-Commitment), Blockannahme | **im Regtest gegen die echte Node Bitcoin Core 32.1 geprüft** (3 Blöcke, GitHub-Lauf); Mainnet ungeprüft |
+| Adress-Präfixe | Regtest `bcrt1…` an der Node gemessen; Mainnet-/Testnet-Formate (`1…`, `3…`, `bc1q…`, `tb1…`) sind Standard, am Pool gegen Testvektoren geprüft; Taproot (`bc1p`) wird abgelehnt |
 | Alte Base58-Adressen | Versionsbytes ungemessen (die Node erzeugt keine) |
 | Docker-Build, amd64 und arm64 | im GitHub-Lauf; Image-Start auf dem Pi ungetestet |
 | Binary startet in `debian:bookworm-slim` (amd64) | geprüft (alle Bibliotheken gefunden) |

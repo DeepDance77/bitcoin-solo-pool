@@ -3,16 +3,16 @@
 Eigene Bitcoin Full Node mit Stratum-V1-Solo-Mining-Pool für Raspberry Pi 5 (ARM64), 5tratumOS und Umbrel.
 
 ## Funktionsübersicht
-- Bitcoin Core 27.0.4 als eigener Container (RPC bleibt intern), eigener Stratum-V1-Solo-Pool (SHA256d), ein Pool-Prozess mit Dashboard.
+- Bitcoin Core 32.1 als eigener Container (RPC bleibt intern), eigener Stratum-V1-Solo-Pool (SHA256d), ein Pool-Prozess mit Dashboard.
 - Blockfindung zuerst: jeder Hash ≤ Netzwerk-Target wird gebaut, gegengeprüft, mit Journal eingereicht und bis zur Reife verfolgt; Datenbank und Oberfläche sind davon unabhängig.
 - VarDiff je Miner, Miner-Verwaltung, Hashrate-Fenster, Blockhistorie, Diagnose-Export je Block, Backup/Restore.
 - Dashboard (React): Übersicht, Miner, Blöcke, Diagnose, Verbindung, Einstellungen.
 - Keine privaten Schlüssel im Pool: Auszahlung per Coinbase direkt an **deine** Adresse.
 
 ## Status: in Entwicklung (0.1.0)
-Getestet gegen eine simulierte Node **und** gegen die echte Bitcoin-Node v27.0.4 im Regtest (im GitHub-Lauf: drei vom Pool gefundene Blöcke wurden von der Node angenommen, Messwerte in [`docs/01-messung.md`](docs/01-messung.md)). **Nicht gelaufen:** Mainnet, Raspberry Pi, umbrelOS, 5tratumOS, echter Blockfund mit einem Miner. Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Offene Prüfungen: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md). Die Node ist das offizielle Release-Binary von GitLab; es nutzt kein jemalloc und hat ein aarch64-Paket, ist auf dem Raspberry Pi 5 aber ungetestet ([`docs/03-node.md`](docs/03-node.md)). **Bitcoin ist ein junges, kaum gehandeltes Projekt** (Start März 2026; im April 2026 gab es eine Kettenspaltung mit Pflicht-Update): Der Wert eines gefundenen Blocks ist unsicher.
+Getestet gegen eine simulierte Node **und** gegen die echte Node Bitcoin Core 32.1 im Regtest (im GitHub-Lauf: drei vom Pool gefundene Blöcke wurden von der Node angenommen, Messwerte in [`docs/01-messung.md`](docs/01-messung.md)). **Nicht gelaufen:** Mainnet-Blockbau, Raspberry Pi, umbrelOS, 5tratumOS, echter Blockfund mit einem Miner. Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Offene Prüfungen: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md). Die Node ist das offizielle Release-Binary von bitcoincore.org (SHA256 gegen die SHA256SUMS des Releases geprüft, Signatur nicht); das aarch64-Paket nutzt kein jemalloc, ist auf dem Raspberry Pi 5 aber ungetestet ([`docs/03-node.md`](docs/03-node.md)). **Realistisch bleiben:** Bei Bitcoin ist die Netzwerk-Hashrate so hoch, dass ein Heimminer einen Block praktisch nie findet; der Pool taugt vor allem als eigene Node mit Stratum-Anbindung. Die Blockchain ist sehr groß (grob 700–800 GB, ungemessen).
 
-Läuft neben den anderen Solo Pools (Peercoin, eCash, DigiByte) auf demselben Pi: eigene Ports (Dashboard 8785, Stratum 9881, P2P 8333).
+Läuft neben den anderen Solo Pools (Peercoin, eCash, DigiByte, Bitcoin Cash, BCH2) auf demselben Pi: eigene Ports (Dashboard 8785, Stratum 9881, P2P 8335 auf dem Host).
 
 ## Systemvoraussetzungen
 Raspberry Pi 5 (4 GB, besser 8 GB) mit SSD, oder ein AMD64-/ARM64-Linux-Rechner; Docker mit Compose; ausreichend Speicher für die Blockchain (ab 100 GB frei empfohlen, oder `PRUNE_MB` setzen); Internet für die Node.
@@ -23,10 +23,10 @@ Raspberry Pi 5 (4 GB, besser 8 GB) mit SSD, oder ein AMD64-/ARM64-Linux-Rechner;
 - **5tratumOS:** [`docs/17-5tratumos.md`](docs/17-5tratumos.md) (Einbindung fremder Stores ungeklärt).
 
 ## Auszahladresse (Wallet)
-Der Pool hält keine Schlüssel. Erzeuge eine Adresse in **deiner eigenen** Bitcoin-Wallet (Bitcoin Qt oder eine Hardware-Wallet), trage sie im Dashboard unter *Einstellungen → Auszahlung* ein und bestätige. Die Adresse muss zum Netz passen (Mainnet `bitcoincashii:q…`, gemessen an der Node). Block-Belohnungen werden direkt an sie ausgezahlt, reif nach 100 Blöcken (Regeln der Node, im Regtest nicht ausgewertet). Details: [`docs/06-coinbase.md`](docs/06-coinbase.md).
+Der Pool hält keine Schlüssel. Erzeuge eine Adresse in **deiner eigenen** Bitcoin-Wallet (Bitcoin Core Wallet oder eine Hardware-Wallet), trage sie im Dashboard unter *Einstellungen → Auszahlung* ein und bestätige. Die Adresse muss zum Netz passen (Mainnet `1…`, `3…` oder `bc1q…`; Taproot `bc1p…` wird abgelehnt). Block-Belohnungen werden direkt an sie ausgezahlt, reif nach 100 Blöcken (Regeln der Node, im Regtest nicht ausgewertet). Details: [`docs/06-coinbase.md`](docs/06-coinbase.md).
 
 ## Miner einrichten
-URL `stratum+tcp://<IP-des-Pools>:9881`, Benutzer `<Adresse ohne bitcoincashii:>.<Workername>` (oder nur der Workername, wenn die Adresse eingestellt ist), Passwort `x`. Die Seite *Verbindung* im Dashboard zeigt kopierfertige Angaben.
+URL `stratum+tcp://<IP-des-Pools>:9881`, Benutzer `<Adresse>.<Workername>` (oder nur der Workername, wenn die Adresse eingestellt ist), Passwort `x`. Die Seite *Verbindung* im Dashboard zeigt kopierfertige Angaben.
 
 ## Difficulty
 Share-Difficulty ist je Miner fest oder automatisch (VarDiff: Minimum, Maximum, Zielzeit, Intervall). Sie hat mit dem Netzwerk-Target nichts zu tun: **Jeder** Share wird zusätzlich gegen das echte Ziel geprüft. Siehe [`docs/09-vardiff.md`](docs/09-vardiff.md).

@@ -1,11 +1,11 @@
 # Änderungen
 
 ## 0.1.0
-Erste Version des Bitcoin Solo Pools. Der Pool-Kern (Segwit-Coinbase mit Witness-Commitment) stammt aus dem DigiByte Solo Pool, die Adressen (CashAddr) und die Oberfläche aus dem Bitcoin Cash Solo Pool.
-- Node: **Bitcoin Core 27.0.4** (offizielles Release-Binary von GitLab, MIT; amd64 und arm64; SHA256 gegen die SHA256SUMS des Releases geprüft). P2P 8333, RPC 8332 (intern).
+Erste Version des Bitcoin Solo Pools. Der Pool-Kern (Segwit-Coinbase mit Witness-Commitment) stammt aus dem DigiByte Solo Pool, die Oberfläche aus den anderen Solo Pools.
+- Node: **Bitcoin Core 32.1** (offizielles Release-Binary von bitcoincore.org, MIT; amd64 und arm64; SHA256 gegen die SHA256SUMS des Releases geprüft, GPG-Signatur nicht). P2P 8333 (Host 8335), RPC 8332 (intern).
 - Stratum V1, SHA256d. Pool-Ports: Dashboard 8785, Stratum 9881.
-- Blockvorlage mit `rules: ["segwit"]` (ohne die Regel antwortet die Node mit Fehler -8), Coinbase mit Auszahlung **und** Witness-Commitment. Keine Pflichtausgaben an Dritte (gemessen).
+- Blockvorlage mit `rules: ["segwit"]` (ohne die Regel antwortet die Node mit Fehler -8), Coinbase mit Auszahlung **und** Witness-Commitment. Keine Pflichtausgaben an Dritte (gemessen im Regtest).
 - 8 Nachkommastellen (1 BTC = 100.000.000 Satoshi).
-- Adressen: CashAddr `bitcoincashii:` (Hauptnetz, gemessen), `bchiitest:` (Test, gemessen), `bchreg:` (Regtest, gemessen). Die Node erzeugt nur CashAddr (Typen legacy, p2sh-segwit und bech32 liefern Fehler -5). Alte Base58-Adressen akzeptiert der Pool, deren Versionsbytes sind **nicht gemessen**. Token-Adressen und Adressen anderer Coins werden abgelehnt.
+- Adressen: Base58 `1…` (P2PKH), `3…` (P2SH), Bech32 `bc1q…` (P2WPKH/P2WSH), Test `tb1…`/`m…`/`n…`/`2…`, Regtest `bcrt1…`. Taproot (`bc1p`) wird abgelehnt. Adressen anderer Coins werden abgelehnt. Regtest-Adressen an der Node gemessen, die übrigen gegen Testvektoren geprüft.
 - Dashboard: Kopf „DeepDance Bitcoin Solo Node“, SHA-256-Hinweis, Projekt-Reiter, Spendenzeile, zweisprachig (DE/EN).
-- Geprüft: 607 Python- und 66 Frontend-Tests, 15 Browser-Tests; **im GitHub-Lauf gegen die echte Node v27.0.4 im Regtest** fand der Pool 3 Blöcke, die die Node annahm (Workflow „Regtest gegen echte Node“). **Nicht geprüft:** Mainnet-Blockbau, Raspberry Pi 5, Umbrel/5tratumOS, echter Blockfund mit einem Miner.
+- Geprüft: Python- und Frontend-Tests sowie Browser-Tests im CI; **im GitHub-Lauf gegen die echte Node Bitcoin Core 32.1 im Regtest** fand der Pool 3 Blöcke, die die Node annahm (Workflow „Regtest gegen echte Node“). **Nicht geprüft:** Mainnet-Blockbau, Raspberry Pi 5, Umbrel/5tratumOS, echter Blockfund mit einem Miner, Reife nach 100 Blöcken auf Mainnet.

@@ -78,7 +78,7 @@ def synced_node(fake, *, chain="main", blocks=1000, headers=1000, ibd=False, pee
         "size_on_disk": 123456789, "warnings": "",
     }
     fake.handlers["getnetworkinfo"] = lambda p: {
-        "fullversion": "v27.0.4", "version": 270004, "subversion": "/Bitcoin:27.0.4/",
+        "fullversion": "v32.1.0", "version": 320100, "subversion": "/Satoshi:32.1.0/",
         "protocolversion": 70016, "connections": peers, "connections_in": 2, "connections_out": max(peers - 2, 0),
     }
     fake.handlers["getmininginfo"] = lambda p: {

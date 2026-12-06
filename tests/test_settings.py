@@ -11,7 +11,7 @@ from test_address import b58encode, btc_addr
 
 HASH_A, HASH_B = bytes(range(20)), bytes(range(1, 21))
 ADDR_A, ADDR_B = btc_addr("p2pkh", HASH_A), btc_addr("p2pkh", HASH_B)
-BITCOIN_ADDR = btc_addr("p2pkh", HASH_A, "other")   # CashAddr einer anderen Muenze (eCash, falsches Praefix)
+BITCOIN_ADDR = btc_addr("p2pkh", HASH_A, "other")   # Base58-Adresse einer anderen Muenze (falsches Versionsbyte)
 
 
 class Base(unittest.TestCase):

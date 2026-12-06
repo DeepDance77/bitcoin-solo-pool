@@ -48,7 +48,7 @@ for svc in node pool; do
 done
 RC="$(dc ps -q 2>/dev/null | xargs -r docker inspect -f '{{.Name}} Neustarts={{.RestartCount}}' 2>/dev/null)"
 [ -n "$RC" ] && say "INFO    $RC"
-STATS="$(docker stats --no-stream --format '{{.Name}}: RAM {{.MemUsage}}, CPU {{.CPUPerc}}' 2>/dev/null | grep -i bitcoincashii)"
+STATS="$(docker stats --no-stream --format '{{.Name}}: RAM {{.MemUsage}}, CPU {{.CPUPerc}}' 2>/dev/null | grep -i bitcoin)"
 [ -n "$STATS" ] && say "$STATS" | sed 's/^/INFO    /'
 
 # --- Node (ueber die Docker-Schnittstelle, ohne Passwort im Bericht)

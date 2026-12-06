@@ -1,6 +1,6 @@
 """Node-Status aus Bitcoin-Core-RPCs (Phase 3).
 
-Feldnamen (gemessen an Core 27.0.4, Regtest): getblockchaininfo, getnetworkinfo, getmininginfo
+Feldnamen (gemessen an Core 32.1, Regtest): getblockchaininfo, getnetworkinfo, getmininginfo
 (difficulty, networkhashps als einzelne Zahlen; es gibt nur einen Algorithmus).
 
 Wichtige Regeln (siehe docs/01-bestandsaufnahme.md, Abschnitt 11):

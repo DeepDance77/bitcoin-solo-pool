@@ -1,6 +1,6 @@
-# Node-Container (Bitcoin Core, Bitcoin Core)
+# Node-Container (Bitcoin Core)
 
-Stand: Die Node (Bitcoin Core 27.0.4, x86_64) wurde im GitHub-Lauf im Regtest gestartet und der Pool hat dort drei Blöcke gefunden, die sie angenommen hat. Die arm64-Version wurde **nicht gestartet**.
+Stand: Die Node (Bitcoin Core 32.1, x86_64) wurde im GitHub-Lauf im Regtest gestartet und der Pool hat dort drei Blöcke gefunden, die sie angenommen hat. Die arm64-Version wurde **nicht gestartet**.
 
 | Datei | Zweck |
 |---|---|
@@ -18,10 +18,9 @@ Stand: Die Node (Bitcoin Core 27.0.4, x86_64) wurde im GitHub-Lauf im Regtest ge
 `BTC_NETWORK` (main/test/regtest), `DBCACHE_MB`, `MAX_CONNECTIONS`, `PRUNE_MB` (0 = aus, sonst mindestens 550), `RPC_ALLOW_IP`.
 
 ## Offizielles Binary auf dem Raspberry Pi 5
-Quelle ist GitLab (`gitlab.com/bitcoincashII/bitcoincashII-core`); das frühere GitHub-Repo ist nicht mehr erreichbar. Das aarch64-Binary habe ich geprüft: dynamisch gegen libc, libm, libpthread, libgcc_s gelinkt, **kein jemalloc**, Segmentausrichtung 64 KB (passt zu den 16-KB-Seiten des Pi 5), benötigt glibc 2.27 (Debian bookworm hat 2.36). **Ob es auf dem Pi wirklich startet, ist nicht getestet.**
+Quelle ist bitcoincore.org. Das aarch64-Binary nutzt kein jemalloc, hat 64-KB-Segmentausrichtung (passt zu den 16-KB-Seiten des Pi 5) und braucht glibc 2.30 (Debian bookworm hat 2.36). **Ob es auf dem Pi wirklich startet und wie lange der Sync dauert, ist nicht getestet.** Die Kette ist sehr groß (grob 700–800 GB, ungemessen); mit `PRUNE_MB` lässt sich Platz sparen.
 
 ## Verhalten der Node, im Regtest gemessen
 - `getblocktemplate` verlangt **auch im Regtest mindestens einen Peer** (Fehler -9 „not connected“). Die Tests starten deshalb zwei verbundene Regtest-Nodes.
 - `getblocktemplate` braucht `{"rules":["segwit"]}`, sonst Fehler -8. Die Vorlage enthält `default_witness_commitment`, keine Pflichtausgaben, `coinbasevalue` = Auszahlung.
-- Programme heißen `bitcoincashIId` und `bitcoincashII-cli`; das Image legt sie als `bitcoind`/`bitcoin-cli` ab. Die Node läuft mit `-disablewallet`.
-- Das Release v27.0.4 trägt den Hinweis „MANDATORY UPDATE“ (Kettenspaltung im April 2026): ältere Versionen nicht verwenden.
+- Programme heißen `bitcoind` und `bitcoin-cli`. Die Node läuft mit `-disablewallet`.

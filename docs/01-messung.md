@@ -1,20 +1,16 @@
-# Messung der Bitcoin-Node (v27.0.4)
+# Messung der Bitcoin-Node (Bitcoin Core 32.1)
 
-Gemessen im GitHub-Actions-Lauf (Workflows „Probe“ und „Regtest gegen echte Node“ im Repository), mit dem offiziellen Release von GitLab.
+Gemessen im GitHub-Actions-Lauf (Workflows „Probe“ und „Regtest gegen echte Node“ im Repository), mit dem offiziellen Release von bitcoincore.org.
 
 | Punkt | Messwert |
 |---|---|
-| Quelle | `gitlab.com/bitcoincashII/bitcoincashII-core` (das frühere GitHub-Repo liefert 404) |
-| Pakete | `bitcoincashII-27.0.4-linux64.tar.gz` (SHA256 `273f481d…2088c90`), `…-linux-aarch64.tar.gz` (`92edf30d…5f620`) |
-| Programme | `bitcoincashIId`, `bitcoincashII-cli`, `bitcoincashII-tx`, `bitcoincashII-util`, `bitcoincashII-wallet` |
-| Version | `/Bitcoin:27.0.4/`, Protokoll 70016 |
+| Quelle | `bitcoincore.org/bin/bitcoin-core-32.1/` |
+| Pakete | `bitcoin-32.1-x86_64-linux-gnu.tar.gz` (SHA256 `61545c17…b044963`), `…-aarch64-linux-gnu.tar.gz` (`7ed37c73…3e1922`), beide gleich der SHA256SUMS des Releases; GPG-Signatur nicht geprüft |
+| Programme | `bin/bitcoind`, `bin/bitcoin-cli`, `bin/bitcoin`; `libexec/bitcoin-node` |
 | `getblocktemplate` | nur mit `{"rules":["segwit"]}` (sonst Fehler -8); zwei verbundene Nodes nötig (sonst -9) |
-| Vorlage | `version` 536870912, `rules` `["csv","!segwit"]`, `default_witness_commitment`, `coinbasevalue` 5000000000 im Regtest, keine Pflichtausgaben |
-| Coinbase | Auszahlung + OP_RETURN-Witness-Commitment, Witness-Stack 32 Nullbytes |
-| `getmininginfo` | `difficulty` und `networkhashps` als einzelne Zahlen |
-| Adressen | Hauptnetz `bitcoincashii:q…`, Test `bchiitest:q…`, Regtest `bchreg:q…`; nur CashAddr (legacy, p2sh-segwit, bech32 liefern Fehler -5) |
-| Hauptnetz-Genesis | `0000000028f062b221c1a8a5cf0244b1627315f7aa5b775b931cfec46dc17ceb` |
-| aarch64-Binary | libc, libm, libpthread, libgcc_s; glibc 2.27; kein jemalloc; LOAD-Ausrichtung 64 KB |
-| Start in `debian:bookworm-slim` | alle Bibliotheken gefunden (amd64) |
+| Vorlage | `rules` `["csv","!segwit","taproot"]`, `default_witness_commitment`, `coinbasevalue` 5000000000 im Regtest, keine Pflichtausgaben |
+| Coinbase | Transaktionsversion 2, Locktime Höhe-1, Sequence 0xfffffffe; Auszahlung + OP_RETURN-Witness-Commitment |
+| Adressen Regtest | `bcrt1…`, `m…`/`n…`/`2…`; Testnet4 `tb1…` |
+| aarch64-Binary | kein jemalloc; LOAD-Ausrichtung 64 KB; glibc 2.30 |
 
-**Nicht gemessen:** Mainnet-Blockbau, Verhalten auf dem Raspberry Pi, Versionsbytes alter Base58-Adressen, spätere Netz-Upgrades.
+**Nicht gemessen:** Mainnet-Blockbau, Verhalten auf dem Raspberry Pi, Größe und Sync-Dauer der Mainnet-Kette (grob 700–800 GB, nur Schätzung), arm64-Start.

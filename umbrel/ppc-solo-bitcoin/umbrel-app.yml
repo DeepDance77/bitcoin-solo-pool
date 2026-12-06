@@ -5,7 +5,7 @@ name: Bitcoin Solo Pool
 version: "__VERSION__"
 tagline: Bitcoin full node with your own solo mining pool
 description: >-
-  Bitcoin Solo Pool runs a Bitcoin full node (Bitcoin Core, Bitcoin Core) and a Stratum V1 solo mining pool for SHA256d miners
+  Bitcoin Solo Pool runs a Bitcoin full node (Bitcoin Core) and a Stratum V1 solo mining pool for SHA256d miners
   (Bitaxe, NerdAxe, Antminer, Whatsminer, CGMiner and others) in a single app.
 
 
@@ -15,7 +15,7 @@ description: >-
 
   Miner connection:
     - URL: `stratum+tcp://<your-device-ip>:9881`
-    - Username: `<your BTC address without the bitcoincashii: prefix>.<worker name>` (in the dashboard, enter the address with the bitcoincashii: prefix)
+    - Username: `<your BTC address>.<worker name>` (or just the worker name if the payout address is set in the dashboard)
     - Password: anything (e.g. `x`)
 
 

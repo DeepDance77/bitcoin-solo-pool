@@ -3,7 +3,7 @@
 Ziel (Auftrag, Abschnitt 14): reproduzierbare Tests der gesamten Blockkonstruktion, ein eigener Stratum-Testminer, Vergleich mit Bitcoin-Node. **Der Mining-Teil darf erst „produktionsreif" heißen, wenn die Live-Prüfung unten gegen einen echten Core bestanden ist.** Dieses Dokument trennt streng, was hier gelaufen ist und was nicht.
 
 ## Regtest
-Bitcoin Core bietet `-regtest` (CashAddr-Präfix `bchreg`, minimales Target; zwei verbundene Regtest-Nodes nötig). **Nicht ausgeführt:** ob `bitcoind -regtest` mit unserer Vorlage PoW-Blöcke annimmt. Das prüft `scripts/regtest_e2e.py`.
+Bitcoin Core bietet `-regtest` (Adress-Präfix `bcrt`, minimales Target; zwei verbundene Regtest-Nodes nötig). **Nicht ausgeführt:** ob `bitcoind -regtest` mit unserer Vorlage PoW-Blöcke annimmt. Das prüft `scripts/regtest_e2e.py`.
 
 ## Der Testminer (`stratum/btcpool/testminer.py`)
 Ein echter Stratum-V1-Client (TCP), der **nichts aus dem Pool importiert**: Coinbase, Merkle-Wurzel, Header, SHA256d, Compact-Target und Share-Target sind eigener Code. Ein Treffer ist damit eine Gegenprobe der Pool-Logik, kein Selbsttest.

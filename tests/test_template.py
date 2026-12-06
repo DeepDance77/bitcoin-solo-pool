@@ -30,7 +30,7 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(t.coinbase_value, 1_700_000_000)
 
     def test_version_is_range_checked(self):
-        """Gemessen: Core 27.0.4 liefert version 536870912 (0x20000000). Es gibt keinen Algorithmus-Parameter."""
+        """Gemessen: Core 32.1 liefert version 536870912 (0x20000000). Es gibt keinen Algorithmus-Parameter."""
         self.assertEqual(parse_template(gbt()).version, 536870912)
         self.assertEqual(code_of(lambda: parse_template(gbt(version=0))), "bad-version")
         self.assertEqual(code_of(lambda: parse_template(gbt(version=2**31))), "bad-version")

@@ -10,7 +10,7 @@ Ablauf:
      dem Header des Testminers? Erste Coinbase-Ausgabe == Auszahlungsskript der konfigurierten Adresse? Hoehe +1?
   Ergebnis: Tabelle OK/FEHLER und Rueckgabewert 0 nur, wenn alles stimmt.
 
-Benutzung (Node im Regtest, z. B. `bitcoincashIId -regtest -server -rpcuser=u -rpcpassword=p -rpcport=PORT`):
+Benutzung (Node im Regtest, z. B. `bitcoind -regtest -server -rpcuser=u -rpcpassword=p -rpcport=PORT`):
     python scripts/regtest_e2e.py --rpc-url http://127.0.0.1:PORT/ --rpc-user u --rpc-password p --blocks 3
 Selbsttest der Pruefung gegen die simulierte Node (zeigt NICHT, dass der echte Core die Bloecke annimmt):
     python scripts/regtest_e2e.py --selftest
