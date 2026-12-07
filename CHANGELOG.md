@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.1.1
+- Neues Icon je Coin (Farbverlauf, eigene Farbe); Tab-Symbol des Dashboards ist jetzt dasselbe wie das Icon im App Store. Keine Funktionsänderung.
+
 ## 0.1.0
 Erste Version des Bitcoin Solo Pools. Der Pool-Kern (Segwit-Coinbase mit Witness-Commitment) stammt aus dem DigiByte Solo Pool, die Oberfläche aus den anderen Solo Pools.
 - Node: **Bitcoin Core 32.1** (offizielles Release-Binary von bitcoincore.org, MIT; amd64 und arm64; SHA256 gegen die SHA256SUMS des Releases geprüft, GPG-Signatur nicht). P2P 8333 (Host 8335), RPC 8332 (intern).
