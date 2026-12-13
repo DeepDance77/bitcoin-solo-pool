@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.1.3
+- Korrektur in der Spendenzeile (Projekt-Reiter): Die erste Adresse war fälschlich mit „BTC“ beschriftet, ist aber eine Bitcoin-Cash-Adresse; die Beschriftung lautet jetzt „BCH“. Die Bitcoin-Adresse (`bc1q…`) war schon richtig. Keine weitere Änderung.
+
 ## 0.1.2
 - Das Logo oben rechts im Dashboard ist jetzt dasselbe Icon wie im App Store und als Tab-Symbol (Münze mit Spitzhacken, eigene Farbe je Coin). Keine Funktionsänderung.
 
