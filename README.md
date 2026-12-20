@@ -12,6 +12,8 @@ Eigene Bitcoin Full Node mit Stratum-V1-Solo-Mining-Pool für Raspberry Pi 5 (AR
 ## Status: in Entwicklung (0.1.0)
 Getestet gegen eine simulierte Node **und** gegen die echte Node Bitcoin Core 32.1 im Regtest (im GitHub-Lauf: drei vom Pool gefundene Blöcke wurden von der Node angenommen, Messwerte in [`docs/01-messung.md`](docs/01-messung.md)). **Nicht gelaufen:** Mainnet-Blockbau, Raspberry Pi, umbrelOS, 5tratumOS, echter Blockfund mit einem Miner. Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Offene Prüfungen: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md). Die Node ist das offizielle Release-Binary von bitcoincore.org (SHA256 gegen die SHA256SUMS des Releases geprüft, Signatur nicht); das aarch64-Paket nutzt kein jemalloc, ist auf dem Raspberry Pi 5 aber ungetestet ([`docs/03-node.md`](docs/03-node.md)). **Realistisch bleiben:** Bei Bitcoin ist die Netzwerk-Hashrate so hoch, dass ein Heimminer einen Block praktisch nie findet; der Pool taugt vor allem als eigene Node mit Stratum-Anbindung. Die Blockchain ist sehr groß (grob 700–800 GB, ungemessen).
 
+**Mainnet (Meldung des Betreibers, 2026-12-20, nicht nachgeprüft):** Node synchronisiert, Miner angebunden, Pool bekommt Jobs und nimmt Shares an. Kein Blockfund, kein Dauertest; weiterhin nicht produktionsreif freigegeben. Einzelheiten: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md).
+
 Läuft neben den anderen Solo Pools (Peercoin, eCash, DigiByte, Bitcoin Cash, BCH2) auf demselben Pi: eigene Ports (Dashboard 8785, Stratum 9881, P2P 8335 auf dem Host).
 
 ## Systemvoraussetzungen
